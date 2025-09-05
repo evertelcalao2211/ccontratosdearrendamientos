@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotización - Edward Vertel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9f7fe 0%, #e8f0ff 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #4a6fa5, #6f42c1);
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        /* Encabezado con nombre elegante */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #4a6fa5;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .name::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, #4a6fa5, #6f42c1);
+            border-radius: 3px;
+        }
+        
+        .title {
+            font-size: 28px;
+            color: #6f42c1;
+            margin-top: 25px;
+            font-weight: 600;
+            animation: fadeIn 1.2s ease-out;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #6c757d;
+            margin-top: 10px;
+            font-weight: 300;
+            animation: fadeIn 1.4s ease-out;
+        }
+        
+        /* Información de la cotización */
+        .quote-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            animation: fadeIn 1.6s ease-out;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4a6fa5;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-title {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .info-content {
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        
+        /* Tabla de costos */
+        .cost-section {
+            margin: 30px 0;
+            animation: fadeIn 1.8s ease-out;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: #4a6fa5;
+        }
+        
+        .cost-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .cost-table th, .cost-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+            transition: background-color 0.3s;
+        }
+        
+        .cost-table th {
+            background-color: #f1f3f5;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .cost-table tr:last-child {
+            font-weight: bold;
+            background-color: #e9ecef;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        .cost-table tr:hover td {
+            background-color: #f5f7fa;
+        }
+        
+        /* Condiciones del servicio */
+        .conditions {
+            margin: 30px 0;
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .conditions-list {
+            list-style: none;
+        }
+        
+        .conditions-list li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            transition: transform 0.3s;
+        }
+        
+        .conditions-list li:hover {
+            transform: translateX(5px);
+        }
+        
+        .conditions-list li::before {
+            content: '•';
+            color: #4a6fa5;
+            font-weight: bold;
+            font-size: 20px;
+            position: absolute;
+            left: 10px;
+            top: -2px;
+        }
+        
+        /* Contacto y WhatsApp */
+        .contact-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+            text-align: center;
+            animation: fadeIn 2.2s ease-out;
+        }
+        
+        .contact-title {
+            font-size: 22px;
+            color: #4a6fa5;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+            margin-top: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+            animation: none;
+        }
+        
+        .whatsapp-btn i {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        /* Pie de página */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: #6c757d;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            animation: fadeIn 2.4s ease-out;
+        }
+        
+        /* Estilos responsivos */
+        @media (max-width: 768px) {
+            .quote-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 25px;
+            }
+            
+            .name {
+                font-size: 28px;
+            }
+            
+            .title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado con nombre elegante -->
+        <header class="header">
+            <h1 class="name">Edward Vertel</h1>
+            <h2 class="title">Cotización de Contrato de Arrendamiento</h2>
+            <p class="subtitle">Servicios jurídicos</p>
+        </header>
+
+        <!-- Información de la cotización -->
+        <div class="quote-info">
+            <div class="info-box">
+                <div class="info-title">FECHA</div>
+                <div class="info-content" id="current-date"></div>
+            </div>
+            <div class="info-box">
+                <div class="info-title">ELABORADO POR</div>
+                <div class="info-content">Eduard Vertel - Estudiante de Derecho</div>
+            </div>
+            <div class="info-box">
+                <div class="info-title">VÁLIDA HASTA</div>
+                <div class="info-content" id="expiry-date"></div>
+            </div>
+            <div class="info-box">
+                <div class="info-title">ENFOQUE</div>
+                <div class="info-content">Derecho Inmobiliario</div>
+            </div>
+        </div>
+
+        <!-- Servicio solicitado -->
+        <div class="cost-section">
+            <h2 class="section-title"><i class="fas fa-gavel"></i> Servicio ofrecido</h2>
+            <p>Redacción de contrato de arrendamiento de vivienda urbana (Documento ajustado a la Ley 820 de 2003 y al Código Civil Colombiano).</p>
+        </div>
+
+        <!-- Tabla de costos -->
+        <div class="cost-section">
+            <h2 class="section-title"><i class="fas fa-money-bill-wave"></i> Desglose de costos</h2>
+            <table class="cost-table">
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th>Valor (COP)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1. Recolección de información y análisis</td>
+                        <td>$20.000</td>
+                    </tr>
+                    <tr>
+                        <td>2. Redacción y personalización del contrato</td>
+                        <td>$40.000</td>
+                    </tr>
+                    <tr>
+                        <td>3. Formato de inventario del inmueble</td>
+                        <td>$10.000</td>
+                    </tr>
+                    <tr>
+                        <td>4. Entrega en PDF + 1 ajuste posterior</td>
+                        <td>$10.000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total</strong></td>
+                        <td><strong>$80.000</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Condiciones del servicio -->
+        <div class="conditions">
+            <h2 class="section-title"><i class="fas fa-file-contract"></i> Condiciones del servicio</h2>
+            <ul class="conditions-list">
+                <li>Tiempo de entrega: <strong>24 horas hábiles</strong> una vez confirmado el pago.</li>
+                <li>Forma de pago: Transferencia bancaria / Nequi / Daviplata.</li>
+                <li>Incluye <strong>1 ajuste posterior</strong> dentro de los primeros 7 días.</li>
+                <li>Documento entregado en formato Word y PDF.</li>
+                <li>Asesoría inicial sin costo para explicar los términos del contrato.</li>
+            </ul>
+        </div>
+
+        <!-- Información de contacto con WhatsApp -->
+        <div class="contact-section">
+            <h3 class="contact-title">¿Necesitas asesoría legal?</h3>
+            <p>Escribeme  directamente por WhatsApp</p>
+            <a href="https://wa.link/igrr2k " class="whatsapp-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+            </a>
+        </div>
+
+        <!-- Pie de página -->
+        <footer class="footer">
+            <p>© Edward Vertel – Servicios Jurídicos Estudiantiles</p>
+            <p>Cotización válida por 8 días calendario</p>
+        </footer>
+    </div>
+
+    <script>
+        // Función para formatear fechas
+        function formatDate(date) {
+            const options = { day: '2-digit', month: 'long', year: 'numeric' };
+            return date.toLocaleDateString('es-ES', options);
+        }
+
+        // Establecer fecha actual y de expiración
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentDate = new Date();
+            const expiryDate = new Date();
+            expiryDate.setDate(currentDate.getDate() + 8);
+            
+            document.getElementById('current-date').textContent = formatDate(currentDate);
+            document.getElementById('expiry-date').textContent = formatDate(expiryDate);
+            
+            // Animación de aparición secuencial para elementos
+            const animateElements = document.querySelectorAll('.info-box, .cost-table tr, .conditions-list li');
+            animateElements.forEach((el, index) => {
+                el.style.animationDelay = `${0.1 * index}s`;
+            });
+        });
+    </script>
+</body>
+</html>
